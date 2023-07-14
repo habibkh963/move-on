@@ -1,17 +1,23 @@
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import '../../data/model/direction.dart';
+
 class MapsController extends GetxController {
   late Position _position;
-  bool SorD = false;
-  void SorDupdate() {
-    SorD = !SorD;
-    update();
-  }
+  Directions? info;
+  Marker? origin;
+  Marker? destination;
+  static const String _baseUrl =
+      'https://maps.googleapis.com/maps/api/directions/json?';
 
   Set<Marker> _markers = {};
 
@@ -53,19 +59,42 @@ class MapsController extends GetxController {
     });
   }
 
-  Future<void> setsourcemarker(LatLng location) async {
-    _markers
-        .add(Marker(markerId: MarkerId('0'), onTap: () {}, position: location));
-
-    update();
+  Future<void> setMarker(Marker mark, bool o) async {
+    if (o) {
+      origin = mark;
+      _markers.add(origin!);
+      update();
+    } else {
+      destination = mark;
+      _markers.add(destination!);
+      update();
+    }
   }
 
-  Future<void> setdestinationmarker(LatLng location) async {
-    _markers
-        .add(Marker(markerId: MarkerId('1'), onTap: () {}, position: location));
+  // Dio dio = Dio();
+  // Future<Directions> getDirections({
+  //   required LatLng origin,
+  //   required LatLng dest,
+  // }) async {
+  //   try {
+  //     final response = await dio.get(_baseUrl, queryParameters: {
+  //       'origin': '${origin.latitude},${origin.longitude}',
+  //       'destination': '${dest.latitude},${dest.longitude}',
+  //       'key': "Api Key"
+  //     });
+  //     print(response.data);
+  //     return Directions.fromMap(response.data);
+  //   } catch (e) {
+  //     throw Exception(e);
+  //   }
+  //   //Check if response is successfull
+  // }
 
-    update();
-  }
+  // setDirections() async {
+  //   info = await getDirections(
+  //       origin: origin!.position, dest: destination!.position);
+  //   update();
+  // }
 
   @override
   void onInit() async {
