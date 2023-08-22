@@ -11,7 +11,7 @@
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <meta-data android:name="com.google.android.geo.API_KEY"
-               android:value="AIzaSyA_sRCMVwZGTIhvOgTcYED27TsOurtHZ0I"/>
+               android:value="Z0I"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"
