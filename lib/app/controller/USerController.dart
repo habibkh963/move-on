@@ -20,7 +20,7 @@ class UserController extends GetxController {
   UserInfo? user;
   Future<UserInfo> getUser() async {
     var response = await http.get(Uri.parse(
-        'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/users.json?auth=${AuthController.instance.token}&orderBy="userId"&equalTo="${AuthController.instance.userId}"'));
+        'https://se.app/users.json?auth=${AuthController.instance.token}&orderBy="userId"&equalTo="${AuthController.instance.userId}"'));
     print(json.decode(response.body));
     if (response.statusCode == 200) {
       UserInfo user =
