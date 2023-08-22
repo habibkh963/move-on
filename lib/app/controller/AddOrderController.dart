@@ -33,8 +33,8 @@ class AddOrderController extends GetxController {
   var empty = false;
   Future<List<Order>> getOrder(use) async {
     String url = use == 'empl'
-        ? 'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}&orderBy="creatorId"&equalTo="${AuthController.instance.userId}"'
-        : 'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}';
+        ? 'https://m1.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}&orderBy="creatorId"&equalTo="${AuthController.instance.userId}"'
+        : 'https://op/orders.json?auth=${AuthController.instance.token}';
     var response = await http.get(Uri.parse(url));
     orders.clear();
     (json.decode(response.body) as Map<String, dynamic>?)?.forEach(
@@ -55,7 +55,7 @@ class AddOrderController extends GetxController {
 
     var response = await http.patch(
         Uri.parse(
-            'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders/$id.json?auth=${AuthController.instance.token}'),
+            'hebasedatabase.app/orders/$id.json?auth=${AuthController.instance.token}'),
         body: body);
 
     if (response.statusCode == 200) {
@@ -98,7 +98,7 @@ class AddOrderController extends GetxController {
 
     var response = await http.post(
         Uri.parse(
-            'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}'),
+            'https:/abase.app/orders.json?auth=${AuthController.instance.token}'),
         body: body);
 
     if (response.statusCode == 200) {
