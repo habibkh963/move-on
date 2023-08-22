@@ -19,10 +19,22 @@ class AddOrderController extends GetxController {
   }
 
   var orders = <Order>[].obs;
-
+  // String? Address;
+  // Future<Placemark> GetAddressFromLatLong(
+  //     double latitude, double longitude) async {
+  //   List<Placemark> placemarks =
+  //       await placemarkFromCoordinates(latitude, longitude);
+  //   print(placemarks);
+  //   Placemark place = placemarks[0];
+  //   Address =
+  //       '${place.street}, ${place.subLocality}, ${place.locality}, ${place.postalCode}, ${place.country}';
+  //   return place;
+  // }
   var empty = false;
   Future<List<Order>> getOrder(use) async {
-    String url = "";
+    String url = use == 'empl'
+        ? 'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}&orderBy="creatorId"&equalTo="${AuthController.instance.userId}"'
+        : 'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}';
     var response = await http.get(Uri.parse(url));
     orders.clear();
     (json.decode(response.body) as Map<String, dynamic>?)?.forEach(
@@ -41,7 +53,10 @@ class AddOrderController extends GetxController {
   Future<void> updateStatus(String id, String value, String snum) async {
     var body = jsonEncode({'status': value, 'stuffNumber': snum});
 
-    var response = await http.patch(Uri.parse(''), body: body);
+    var response = await http.patch(
+        Uri.parse(
+            'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders/$id.json?auth=${AuthController.instance.token}'),
+        body: body);
 
     if (response.statusCode == 200) {
       var results = jsonDecode(response.body);
@@ -83,7 +98,7 @@ class AddOrderController extends GetxController {
 
     var response = await http.post(
         Uri.parse(
-            '.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}'),
+            'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/orders.json?auth=${AuthController.instance.token}'),
         body: body);
 
     if (response.statusCode == 200) {

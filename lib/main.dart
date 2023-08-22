@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'view/AuthScreen/pages/LoginScreen.dart';
-import 'view/Home/Screens/HomePage.dart';
+
 import 'app/controller/AuthController.dart';
 import 'app/settings/Applocal.dart';
 import 'app/settings/Routes.dart';

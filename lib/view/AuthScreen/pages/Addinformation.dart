@@ -2,13 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:moveon/view/Home/Screens/HomePage.dart';
 
 import '../../../app/controller/AuthController.dart';
 import '../../../app/controller/USerController.dart';
 import '../../../app/settings/Themes.dart';
-import '../../Home/widgets/CustomAppBar.dart';
-import '../../Home/widgets/customInput.dart';
+import '../../widgets/customInput.dart';
 
 class AdduserInfo extends StatelessWidget {
   AdduserInfo({super.key});
@@ -135,7 +133,7 @@ class AdduserInfo extends StatelessWidget {
                         child: CustomInput.user(
                             controller: _userController,
                             hint: 'Phone Number',
-                            title: 'number')),
+                            title: 'phoneNumber')),
                   ],
                 ),
               ),

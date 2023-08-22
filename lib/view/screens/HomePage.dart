@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:moveon/app/settings/Themes.dart';
 
-import 'package:moveon/view/Home/Screens/MyOrdersScreen.dart';
-
 import '../../../app/controller/languagesController.dart';
 import '../widgets/CustomAppBar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -11,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../widgets/MainWidget.dart';
 import '../widgets/SurveyWidget.dart';
 import '../widgets/UserIntro.dart';
+import 'MyOrdersScreen.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({

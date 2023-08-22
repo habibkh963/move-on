@@ -3,8 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../app/settings/Themes.dart';
-
-import '../../AddOrders/pages/AddOrder.dart';
+import '../AddOrders/pages/AddOrder.dart';
 
 class MainWidget extends StatelessWidget {
   const MainWidget(

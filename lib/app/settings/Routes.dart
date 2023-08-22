@@ -5,12 +5,13 @@ import 'package:moveon/app/settings/bindings/addOrderBindings.dart';
 import 'package:moveon/app/settings/bindings/mapBindings.dart';
 
 import 'package:moveon/view/AuthScreen/pages/Addinformation.dart';
-import 'package:moveon/view/Home/Screens/HomePage.dart';
+
 import 'package:moveon/view/AuthScreen/pages/LoginScreen.dart';
-import 'package:moveon/view/Home/Screens/MyOrdersScreen.dart';
 
 import '../../view/AddOrders/pages/AddOrder.dart';
 import '../../view/AddOrders/pages/MapScreen.dart';
+import '../../view/Screens/HomePage.dart';
+import '../../view/Screens/MyOrdersScreen.dart';
 import 'bindings/AddUserBindings.dart';
 import 'bindings/initialBindings.dart';
 

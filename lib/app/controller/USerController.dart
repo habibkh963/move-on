@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
-import 'package:moveon/view/Home/Screens/HomePage.dart';
-import 'package:moveon/view/Home/Screens/MyOrdersScreen.dart';
+import 'package:moveon/view/Screens/HomePage.dart';
+import 'package:moveon/view/Screens/MyOrdersScreen.dart';
 import '../../data/model/UserInfo.dart';
 import '../controller/AuthController.dart';
 import 'package:http/http.dart' as http;
@@ -19,7 +19,8 @@ class UserController extends GetxController {
 
   UserInfo? user;
   Future<UserInfo> getUser() async {
-    var response = await http.get(Uri.parse(''));
+    var response = await http.get(Uri.parse(
+        'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/users.json?auth=${AuthController.instance.token}&orderBy="userId"&equalTo="${AuthController.instance.userId}"'));
     print(json.decode(response.body));
     if (response.statusCode == 200) {
       UserInfo user =

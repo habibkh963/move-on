@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import 'package:moveon/view/Home/widgets/CustomAppBar.dart';
-import 'package:moveon/view/Home/widgets/customInput.dart';
-
 import '../../../app/controller/AddOrderController.dart';
 import '../../../app/settings/Themes.dart';
+import '../../widgets/CustomAppBar.dart';
+import '../../widgets/customInput.dart';
 import 'MapScreen.dart';
 
 class AddOrdersScreen extends StatelessWidget {

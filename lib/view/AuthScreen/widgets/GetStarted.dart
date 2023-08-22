@@ -6,7 +6,6 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:moveon/view/AuthScreen/pages/Addinformation.dart';
-import 'package:moveon/view/Home/Screens/HomePage.dart';
 
 import '../../../app/controller/AuthController.dart';
 import '../../../app/controller/USerController.dart';
