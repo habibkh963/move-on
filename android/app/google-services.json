@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1056865276324",
+    "project_id": "move-on-ea195",
+    "storage_bucket": "move-on-ea195.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1056865276324:android:907cd2a73c116b4af9f131",
+        "android_client_info": {
+          "package_name": "com.example.moveon"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqsk8RUWaCKH3KIjD2s12qXQUJ_Kut1L4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

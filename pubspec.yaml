@@ -25,6 +25,9 @@ dependencies:
   lottie:
   flutter_spinkit:
   http:
+  flutter_polyline_points:
+  dio:
+
 
 
 
