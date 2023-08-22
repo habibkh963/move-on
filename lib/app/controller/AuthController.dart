@@ -34,7 +34,7 @@ class AuthController extends GetxController {
 
     var response = await http.post(
         Uri.parse(
-            'https://move-on-ea195-default-rtdb.europe-west1.firebasedatabase.app/users.json?auth=${AuthController.instance.token}'),
+            'h.app/users.json?auth=${AuthController.instance.token}'),
         body: body);
 
     if (response.statusCode == 200) {
@@ -102,7 +102,7 @@ class AuthController extends GetxController {
   // }
   //  Future<void> authinticate({required String email,required String password,required String urlSegment})async{
 
-  // const url = "https://identitytoolkit.googleapis.com/v1/accounts:$urlSegment?key=AIzaSyDqsk8RUWaCKH3KIjD2s12qXQUJ_Kut1L4";
+  // const url = "https://identitytoolkit.googleapis.com/v1/accounts:$urlSegment?key=";
 
   //   try {
   //     final response = await http.post(Uri.parse(url),
@@ -119,7 +119,7 @@ class AuthController extends GetxController {
   Future<void> register(
       {required String email, required String password}) async {
     const url =
-        "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyDqsk8RUWaCKH3KIjD2s12qXQUJ_Kut1L4";
+        "https4";
     try {
       final response = await http.post(Uri.parse(url),
           body: json.encode({
@@ -150,7 +150,7 @@ class AuthController extends GetxController {
 
   Future<void> login({required String email, required String password}) async {
     const url =
-        "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyDqsk8RUWaCKH3KIjD2s12qXQUJ_Kut1L4";
+        "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzL4";
 
     try {
       final response = await http.post(Uri.parse(url),
